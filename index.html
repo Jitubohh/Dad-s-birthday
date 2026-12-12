@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Daddy</title>
+<meta name="claude:search" content="A scrolling birthday website for a dad. A ribboned envelope opens into a royal blue title scene under bunting, a handwritten letter on textured paper slides over it, framed family photos pan sideways across a cardboard table until the lights dim, and a birthday cake waits to be tapped for confetti and a song.">
+<link rel="preload" as="image" href="i/rosette.webp"><link rel="preload" as="image" href="i/pstamp.webp"><link rel="preload" as="image" href="i/tex_nat.webp"><link rel="preload" as="image" href="i/tex_fiber.webp"><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nanum+Pen+Script&family=Mrs+Saint+Delafield&family=Familjen+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* agbada royal, paper white, ballpoint ink, red carpet, night */
+:root{color-scheme:light;--royal:#1b3a9c;--royal2:#142d7d;--paper:#fbfaf6;--ink:#1d2c80;--red:#c8202f;--night:#0a1230;--gold:#d9a640}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--royal);color:#fff;font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.blue{background-color:var(--royal);background-image:url(i/tex_fiber.webp);background-blend-mode:multiply}
+html.lock,html.lock body{overflow:hidden;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:26px;perspective:1400px}
+#intro.off{pointer-events:none}
+.env{position:relative;width:min(88vw,400px);aspect-ratio:3/2}
+.env>.p{position:absolute;inset:0;border-radius:6px}
+.e-back{background:#dfe0e6 url(i/tex_nat.webp);background-blend-mode:multiply;box-shadow:0 30px 60px #0008}
+.e-card{z-index:1;inset:10px 16px!important;background:var(--paper) url(i/tex_nat.webp);display:grid;place-items:center;text-align:center;color:var(--ink);font:400 clamp(34px,10vw,46px)/.9 "Nanum Pen Script"}
+.e-front{z-index:2;background:#f2f1ec url(i/tex_nat.webp);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.e-flap{height:58%!important;background:#e9e8e1 url(i/tex_nat.webp);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;filter:drop-shadow(0 2px 2px #0003)}
+.e-to{position:absolute;left:9%;bottom:13%;z-index:2;color:var(--ink);font:400 clamp(36px,11vw,52px)/1 "Nanum Pen Script";transform:rotate(-4deg)}
+.e-stamp{position:absolute;right:5%;bottom:10%;width:34%;z-index:2;transform:rotate(6deg)}
+.bow{position:absolute;left:50%;top:52%;width:112px;translate:-50% -50%;z-index:5;border:0;padding:0;background:none;filter:drop-shadow(0 8px 10px #0006);animation:nudge 2.4s ease-in-out infinite}
+.bow img{display:block;width:100%}
+@keyframes nudge{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-9deg)}84%{transform:rotate(7deg)}92%{transform:rotate(-3deg)}}
+.hint{font-size:15px;opacity:.8}
+</style>
+<div id="intro" class="blue">
+  <div class="env" id="env">
+    <div class="p e-back"></div>
+    <div class="p e-card" id="card">for you</div>
+    <div class="p e-front"></div>
+    <div class="e-to">Daddy</div>
+    <img class="e-stamp" src="i/pstamp.webp" alt="">
+    <div class="p e-flap" id="flap"></div>
+    <button class="bow" id="bow" aria-label="Untie the ribbon to open"><img src="i/rosette.webp" alt=""></button>
+  </div>
+  <p class="hint" id="hint">Tap the ribbon</p>
+</div>
+
+<style>
+#hero{position:relative;min-height:100svh;overflow:hidden}
+#hero .in{position:relative;min-height:100svh;padding:min(30vw,190px) 22px 0;transform-origin:50% 30%}
+.bunt{position:absolute;top:-2px;left:50%;width:max(130vw,1100px);translate:-50% 0;transform-origin:50% 0;pointer-events:none}
+h1{z-index:1;font:400 clamp(70px,21vw,190px)/.86 Gloock,Georgia,serif;margin:0;letter-spacing:-.01em;position:relative;max-width:1100px}
+h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .l span{display:inline-block}
+.pop{position:absolute;width:clamp(78px,20vw,150px);right:max(4vw,calc(100% - 1060px));top:-.6em}
+.date{margin:18px 0 0 4px;font-size:16px;opacity:.85}
+.hframe{position:relative;width:min(70vw,420px);margin:34px -6vw 0 auto;rotate:4deg}
+.hframe .ph{position:absolute;left:18.3%;top:15.2%;width:63.7%;height:69.7%;object-fit:cover;object-position:50% 25%}
+.hframe .fx{position:relative;display:block;width:100%;filter:drop-shadow(0 24px 30px #0009)}
+.bal{position:absolute;bottom:-140px;width:var(--s);left:var(--x);pointer-events:none;opacity:0}
+@media(min-width:900px){.bunt{width:min(100vw,1300px)}h1{font-size:clamp(70px,10vw,160px)}#hero .in{padding-top:max(23vh,170px);display:grid;grid-template-columns:1.3fr 1fr;align-items:end;padding-bottom:6vh}.hframe{margin:0 2vw 0 auto}}
+</style>
+<header id="hero" class="blue">
+  <div class="in" id="heroIn">
+    <img class="bunt" id="bunt" src="i/bunting.webp" alt="">
+    <div>
+      <h1 aria-label="Happy Birthday, Daddy"><span class="l"><span>Happy</span></span><span class="l"><span>Birthday,</span></span><span class="l"><span>Daddy</span></span><img class="pop" id="pop" src="i/popper.webp" alt=""></h1>
+      <p class="date" id="date">Sunday, 13 December 2026</p>
+    </div>
+    <div class="hframe" id="hframe"><img class="ph" src="i/p3.jpg" alt="Daddy in the snow"><img class="fx" src="i/f_gild.webp" alt=""></div>
+  </div>
+  <div id="bals"></div>
+</header>
+
+<style>
+#letter{position:relative;z-index:2;background:var(--paper) url(i/tex_nat.webp);color:var(--ink);box-shadow:0 -30px 60px #0007;padding:90px 22px 110px;border-radius:14px 14px 0 0}
+.sheet{max-width:600px;margin:auto;position:relative}
+.clipped{position:relative;float:right;width:min(38vw,190px);margin:-30px -4px 18px 18px;rotate:5deg;shape-outside:margin-box}
+.clipped .pic{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:30% 50%;border:7px solid #fff;box-shadow:0 10px 18px #0004}
+.clipped .cl{position:absolute;left:18%;top:-34px;width:26px;rotate:-8deg;z-index:2}
+.ln{font:400 clamp(29px,7.6vw,36px)/1.08 "Nanum Pen Script";margin:0 0 .75em}
+.sig{display:flex;align-items:center;gap:6px;margin-top:30px;clear:both}
+.sig b{font:400 clamp(58px,16vw,86px)/1 "Mrs Saint Delafield";font-weight:400;color:var(--ink);clip-path:inset(0 100% 0 0)}
+.sig img{width:76px}
+</style>
+<section id="letter">
+  <div class="sheet">
+    <div class="clipped" id="clipped"><img class="cl" src="i/clip.webp" alt=""><img class="pic" loading="lazy" src="i/p1.jpg" alt="Daddy holding a baby"></div>
+    <p class="ln">Happy birthday Daddy.</p>
+    <p class="ln">another year and you're still out here looking better than all of us. 😭</p>
+    <p class="ln">i don't say it enough but i see everything you do for this family. the hard work. the jokes. the way you make time for us even when you're tired.</p>
+    <p class="ln">you showed me what it looks like to keep going and still laugh. every late night i spend building something, part of that is you.</p>
+    <p class="ln">so today you rest. you enjoy. you let us celebrate you properly. d=(^o^)=b</p>
+    <p class="ln">love you, always.</p>
+    <div class="sig" id="sig"><b>Jituboh</b><img loading="lazy" src="i/hands.webp" alt=""></div>
+  </div>
+</section>
+
+<style>
+#gal{position:relative;z-index:2;height:100svh;overflow:hidden;background:#c79a64 url(i/tex_card.webp);background-size:420px;background-blend-mode:multiply}
+#gal::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,#3a210b88);pointer-events:none}
+.track{position:relative;display:flex;align-items:center;gap:clamp(40px,9vw,110px);height:100%;padding:0 12vw;width:max-content}
+.pol{position:relative;flex:none;height:var(--h);rotate:var(--r)}
+.pol .ph{position:absolute;object-fit:cover}
+.pol .fx{position:relative;display:block;height:100%;width:auto;filter:drop-shadow(0 22px 22px #3a1d0499)}
+.stk{flex:none;width:var(--w,110px);rotate:var(--r);translate:0 var(--y,0);filter:drop-shadow(0 12px 10px #3a1d0466)}
+#dim{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+html.nogsap #gal{height:auto;overflow-x:auto;padding:60px 0}
+html.nogsap .track{height:70vh}
+</style>
+<section id="gal" aria-label="Photos">
+  <div class="track" id="track"></div>
+  <div id="dim"></div>
+</section>
+
+<style>
+#cake{position:relative;z-index:2;background:var(--night);min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 22px;overflow:hidden}
+#cake h2{font:400 clamp(48px,13vw,96px)/.95 Gloock,Georgia,serif;margin:0}
+.cbtn{position:relative;margin:34px auto 10px;border:0;background:none;padding:0;display:block;width:min(66vw,300px)}
+.cbtn::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 50% 40%,#ffc86b88,#ff9d2e22 40%,transparent 62%);transition:opacity 1.2s;animation:glow 2.6s ease-in-out infinite}
+.cbtn img{position:relative;display:block;width:100%;transition:filter 1.2s}
+.out .cbtn::before{opacity:0}.out .cbtn img{filter:brightness(.55) saturate(.7)}
+@keyframes glow{50%{transform:scale(1.06);opacity:.8}}
+.chint{opacity:.75;font-size:15px;min-height:1.5em}
+.again{margin-top:6px;border:1.5px solid #fff8;background:none;color:#fff;border-radius:99px;padding:11px 22px;min-height:44px;visibility:hidden}
+.done .again{visibility:visible}
+.pop2{position:absolute;width:clamp(90px,24vw,160px);opacity:0;transform:scale(.3);transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.done .pop2{opacity:1;transform:none}
+.p-l{left:4vw;top:18%}.p-r{right:4vw;bottom:16%}
+</style>
+<section id="cake">
+  <img loading="lazy" class="pop2 p-l" src="i/popper.webp" alt="">
+  <img loading="lazy" class="pop2 p-r" src="i/cheers.webp" alt="">
+  <div id="cakeIn">
+    <h2 id="wishH">Make a wish</h2>
+    <button class="cbtn" id="cbtn" aria-label="Blow out the candles"><img src="i/cake3d.webp" alt=""></button>
+    <p class="chint" id="chint">Tap the cake to blow out the candles</p>
+    <button class="again" id="again">Light them again</button>
+  </div>
+</section>
+
+<style>
+footer{position:relative;z-index:2;background:var(--paper) url(i/tex_nat.webp);color:var(--ink);text-align:center;padding:70px 22px 40px}
+footer .gift{width:96px;rotate:-8deg}
+footer p{font:400 clamp(30px,8vw,40px)/1.1 "Nanum Pen Script";margin:10px 0 0}
+footer details{margin:60px auto 0;max-width:560px;font-size:13px;color:#4b5270;text-align:left}
+footer summary{cursor:pointer;text-align:center}
+footer a{color:inherit}
+</style>
+<footer>
+  <img class="gift" src="i/gift.webp" alt="">
+  <p>Happy birthday, Daddy.</p>
+  <details><summary>Credits</summary>
+    <p style="font:13px/1.5 'Familjen Grotesk',sans-serif">Frames, ribbon, bunting, stamp and paperclip: public domain clipart from <a href="https://openclipart.org">Openclipart</a>. Paper and cardboard textures: <a href="https://www.toptal.com/designers/subtlepatterns/">Subtle Patterns</a>, CC BY-SA 3.0. 3D balloons, gift and cake: <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a>, MIT. Animated stickers: Microsoft Teams animated emoji via <a href="https://github.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis">Animated Fluent Emojis</a>, personal use. Motion: GSAP, Lenis, canvas-confetti.</p>
+  </details>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=["i/p0.jpg","i/p1.jpg","i/p2.jpg","i/p3.jpg","i/p4.jpg"];
+const F={rect:["i/f_rect.webp",[11.78,16.36,88.48,82.9],1],ball:["i/f_ball.webp",[7.5,5,92.5,95],0],thin:["i/f_thin.webp",[3.82,3.82,96.05,96.05],1]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=window.gsap&&window.ScrollTrigger&&!reduce;
+if(!G)document.documentElement.classList.add('nogsap');
+
+/* gallery: photos and stickers, no captions */
+const items=[['p',0,'rect','30vh','-3deg','50% 40%'],['s','i/gift.webp','86px','8deg','-22vh'],['p',2,'ball','58vh','2deg','50% 40%'],['s','i/cheers.webp','104px','-6deg','20vh'],['p',4,'thin','44vh','-2deg','50% 22%'],['s','i/confetti.webp','90px','10deg','-18vh']];
+$('#track').innerHTML=items.map(it=>{
+  if(it[0]==='s')return `<img class="stk" src="${it[1]}" alt="" style="--w:${it[2]};--r:${it[3]};--y:${it[4]}">`;
+  const [,i,f,h,r,op]=it,[src,b,e]=F[f];
+  return `<figure class="pol" style="--h:${h};--r:${r};margin:0"><img class="ph" src="${P[i]}" alt="Family photo" style="left:${b[0]-e}%;top:${b[1]-e}%;width:${b[2]-b[0]+2*e}%;height:${b[3]-b[1]+2*e}%;object-position:${op}"><img class="fx" src="${src}" alt=""></figure>`}).join('');
+
+/* balloons */
+$('#bals').innerHTML=[[8,70],[30,54],[62,82],[84,60]].map(([x,s])=>`<img class="bal" src="i/balloon.webp" alt="" style="--x:${x}%;--s:${s}px">`).join('');
+
+/* sound */
+let ac;
+function tune(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+const N={G:392,A:440,B:493.9,C:523.3,D:587.3,E:659.3,F:698.5,g:784};
+let t=ac.currentTime+.08;
+for(const s of 'G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 g1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2'.split(' ')){
+  const f=N[s[0]],d=parseFloat(s.slice(1))*.46,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.98);
+  o.connect(g);o2.connect(g);g.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+d);o2.stop(t+d);t+=d}}
+const boom=(o={})=>{if(reduce||!window.confetti)return;confetti(Object.assign({particleCount:140,spread:80,startVelocity:45,origin:{y:.6},colors:['#c8202f','#d9a640','#ffffff','#1b3a9c','#7ea0ff'],disableForReducedMotion:true},o))};
+const rain=()=>{boom({origin:{x:.15,y:.7},angle:60});boom({origin:{x:.85,y:.7},angle:120});setTimeout(()=>boom({origin:{x:.5,y:.3},spread:120,particleCount:90}),350)};
+
+/* smooth scroll */
+let lenis=null;
+document.documentElement.classList.add('lock');
+if(G){
+  gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){lenis=new Lenis({lerp:.09});lenis.stop();lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  gsap.set('h1 .l span',{yPercent:110});gsap.set('#bunt',{yPercent:-100,rotation:-4});gsap.set(['#date','#pop'],{opacity:0});gsap.set('#hframe',{y:120,rotation:16,opacity:0});
+}
+
+/* opening */
+let opened=false;
+function open(){
+  if(opened)return;opened=true;
+  const unlock=()=>{document.documentElement.classList.remove('lock');lenis&&lenis.start();$('#intro').classList.add('off');G&&ScrollTrigger.refresh()};
+  if(!G){$('#intro').style.display='none';unlock();rain();return}
+  const tl=gsap.timeline();
+  tl.to('#hint',{opacity:0,duration:.2})
+    .to('#bow',{scale:.2,rotation:220,y:-140,opacity:0,duration:.6,ease:'back.in(1.6)'})
+    .to('#flap',{rotationX:180,transformPerspective:900,duration:.7,ease:'power2.inOut'},'-=.15')
+    .set('#flap',{zIndex:0},'-=.35')
+    .to('#card',{yPercent:-62,duration:.8,ease:'power3.out'})
+    .to('#env',{scale:7,y:'40vh',duration:1,ease:'power3.in'},'+=.25')
+    .to('#intro',{opacity:0,duration:.5},'-=.45')
+    .add(rain,'-=.3').add(unlock,'<')
+    .to('#bunt',{yPercent:0,duration:1.4,ease:'elastic.out(1,.45)'},'-=.2')
+    .to('#bunt',{rotation:0,duration:2.2,ease:'elastic.out(1,.25)'},'<')
+    .to('h1 .l span',{yPercent:0,duration:.9,stagger:.12,ease:'power4.out'},'<.1')
+    .to('#hframe',{y:0,rotation:4,opacity:1,duration:1.1,ease:'back.out(1.4)'},'<.3')
+    .to('#pop',{opacity:1,duration:.3},'<.4')
+    .to('#date',{opacity:.85,duration:.6},'<');
+  $$('.bal').forEach((b,i)=>gsap.fromTo(b,{y:0,opacity:1,x:0},{y:-innerHeight-260,x:(i%2?40:-40),duration:9+i*2,delay:2.2+i*1.3,repeat:-1,ease:'none'}));
+}
+$('#bow').addEventListener('click',open);
+
+/* scroll scenes */
+if(G){
+  ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',pin:true,pinSpacing:false});
+  gsap.to('#heroIn',{scale:.88,opacity:.3,ease:'none',scrollTrigger:{trigger:'#letter',start:'top bottom',end:'top top',scrub:true}});
+  gsap.fromTo('#clipped',{y:-60,rotation:-14},{y:0,rotation:5,ease:'none',scrollTrigger:{trigger:'#letter',start:'top bottom',end:'top 20%',scrub:true}});
+  $$('.ln').forEach(l=>gsap.fromTo(l,{opacity:.1,y:14},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:l,start:'top 88%',end:'top 58%',scrub:true}}));
+  gsap.to('.sig b',{clipPath:'inset(0 0% 0 0)',duration:1.8,ease:'power2.inOut',scrollTrigger:{trigger:'#sig',start:'top 85%'}});
+  const track=$('#track'),dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+  const gt=gsap.timeline({scrollTrigger:{trigger:'#gal',start:'top top',end:()=>'+='+(dist()+innerHeight*.9),pin:true,scrub:.8,invalidateOnRefresh:true}});
+  gt.to(track,{x:()=>-dist(),ease:'none',duration:1}).to('#dim',{opacity:1,duration:.28,ease:'none'},'-=.06');
+  $$('.pol').forEach((p,i)=>gsap.fromTo(p,{rotation:(i%2?6:-6)},{rotation:(i%2?-2:2),ease:'none',scrollTrigger:{trigger:p,containerAnimation:gt.getChildren()[0],start:'left right',end:'right left',scrub:true}}));
+  gsap.from('#cakeIn',{opacity:0,scale:.92,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#cake',start:'top 60%'}});
+}else{$$('.sig b').forEach(b=>b.style.clipPath='none')}
+
+/* cake */
+const ck=$('#cake');
+$('#cbtn').addEventListener('click',()=>{
+  if(ck.classList.contains('out'))return;
+  ck.classList.add('out');$('#chint').textContent='';
+  setTimeout(()=>{ck.classList.add('done');$('#wishH').textContent='Happy birthday, Daddy';rain();tune()},1100);
+});
+$('#again').addEventListener('click',()=>{ck.classList.remove('out','done');$('#wishH').textContent='Make a wish';$('#chint').textContent='Tap the cake to blow out the candles'});
+addEventListener('load',()=>G&&ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
